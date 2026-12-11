@@ -14,8 +14,7 @@ def create_pine_tree(
   """
   rng = np.random.default_rng(seed)
   parts = []
-  type = []
-  label_parts= []
+
   trunk_height = height * 0.18
   foliage_height = height - trunk_height
   tier_h = foliage_height / tiers
@@ -39,7 +38,6 @@ def create_pine_tree(
     y = trunk_height + i * (tier_h * 0.72) + y_local
 
     tier_pts = np.column_stack([x, y, z, np.ones(points_per_tier)])
-    label_parts.append(np.full(points_per_tier, "00", dtype="<U4"))
     parts.append(tier_pts)
 
   # 2. Thân cây (hình trụ quanh trục y từ y=0 đến trunk_height)
@@ -51,9 +49,7 @@ def create_pine_tree(
   x_trunk = r_t * np.cos(theta_t)
   z_trunk = r_t * np.sin(theta_t)
   trunk_pts = np.column_stack([x_trunk, y_trunk, z_trunk, np.ones(trunk_points)])
-  label_parts.append(np.full(trunk_points, "log", dtype="<U4"))
   parts.append(trunk_pts)
 
-  labels = np.concatenate(label_parts)
   tree = np.vstack(parts).astype(dtype)
-  return tree ,label
+  return tree
