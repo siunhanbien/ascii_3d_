@@ -28,16 +28,7 @@ def b (pos):
 	return (y**2/x**2 + x)**2 -100
 def bOL_n3Qz(pos):
 	x,y,z = pos
-	#same equation
 	return ((x*0.4)**2+(9/4)*(y*0.8)**2+(z)**2-1)**3-(x*0.4)**2*(z)**3-(9/40)*(y*0.8)**2*(z)**3
-def torus(pos):
-    x, y, z = pos
-    R, r = 30, 10  # Có thể điều chỉnh tùy scale
-    return (math.sqrt(x**2 + y**2) - R)**2 + z**2 - r**2
-def pillow(pos):
-    x, y, z = pos
-    # Thử với x, y, z trong khoảng từ -2 đến 2
-    return math.sin(x) + math.sin(y) + math.sin(z) - 0.5 
 class Solve_equation():
 	def __init__(self,pos,width,equation):
 		self.pos = pos
@@ -70,7 +61,7 @@ class Solve_equation():
 									self.pos[2]+self.width/2*self.conner[i][2]))
 	def check_equation(self):
 		self.make_conner()
-		if self.width <=0.06:
+		if self.width <=0.9:
 			finalx,finaly,finalz= 0,0,0
 			for i in range(0,len(self.conner_pos)):
 				finalx += self.conner_pos[i][0]
@@ -84,6 +75,3 @@ class Solve_equation():
 				if p >0:self.out_l = True
 				if self.in_l and self.out_l:
 					return self.divided()
-solve_bqt = Solve_equation([0,0,0],50,bOL_n3Qz) # nhập (tọa độ , triều rộng , hình )
-octree = solve_bqt.check_equation()
-ob1 = np.array(octree)
